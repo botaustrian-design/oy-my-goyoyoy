@@ -101,6 +101,13 @@
             box-shadow: 0 0 35px rgba(255, 221, 0, 0.8);
         }
 
+        #statusMsg {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #fca5a5;
+            min-height: 20px;
+        }
+
         @keyframes gradientFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -125,30 +132,45 @@
             
             <button class="btn-special" id="specialBtn" onclick="triggerSpecialEffect()">✨ SPECIAL BUTTON ✨</button>
         </div>
+
+        <p id="statusMsg"></p>
     </div>
+
+    <audio id="specialAudio" preload="auto">
+        <source src="./oy-my-goyoyoyoy.mp3" type="audio/mpeg">
+    </audio>
 
     <script>
         const mainText = document.getElementById('mainText');
         const specialBtn = document.getElementById('specialBtn');
-        const specialSound = new Audio('./oy-my-goyoyoyoy.mp3');
+        const specialAudio = document.getElementById('specialAudio');
+        const statusMsg = document.getElementById('statusMsg');
         let isRunning = false;
 
-        // Normale Farb-Buttons (kein Ton)
+        specialAudio.addEventListener('error', () => {
+            statusMsg.textContent = "Ses dosyası yüklenemedi: ./oy-my-goyoyoyoy.mp3 yolunu veya dosya adını kontrol et.";
+        });
+
         function changeTheme(bgColor, textColor) {
             if (isRunning) return;
             document.body.style.backgroundColor = bgColor;
             mainText.style.color = textColor;
         }
 
-        // MP3-Ton nur für den Special Button
         function playSpecialSound() {
-            specialSound.pause();
-            specialSound.currentTime = 0;
-            specialSound.volume = 1.0;
-            specialSound.play().catch(err => console.log("Audio konnte nicht abgespielt werden:", err));
+            statusMsg.textContent = "";
+            specialAudio.pause();
+            specialAudio.currentTime = 0;
+            specialAudio.volume = 1.0;
+
+            const playPromise = specialAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(err => {
+                    statusMsg.textContent = "Ses oynatılamadı: " + err.message;
+                });
+            }
         }
 
-        // Special Button: MP3-Ton + 15-facher Farbwechsel-Effekt
         function triggerSpecialEffect() {
             if (isRunning) return;
             isRunning = true;
