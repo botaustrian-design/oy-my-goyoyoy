@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderne Effekt-Seite</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #0f172a;
+            color: #ffffff;
+            transition: background-color 0.4s ease;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            max-width: 650px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 35px;
+            letter-spacing: -1px;
+            transition: color 0.15s ease, transform 0.15s ease;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 13px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .btn-purple { background: linear-gradient(135deg, #a855f7, #7e22ce); }
+        .btn-emerald { background: linear-gradient(135deg, #10b981, #047857); }
+        .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+        .btn-amber { background: linear-gradient(135deg, #f59e0b, #b45309); }
+        .btn-coral { background: linear-gradient(135deg, #f43f5e, #be123c); }
+        .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+        .btn-dark { background: linear-gradient(135deg, #334155, #0f172a); border: 1px solid rgba(255,255,255,0.2); }
+
+        .btn-special {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #ff0055, #ff7700, #ffdd00, #00ff88, #00aaff, #aa00ff);
+            background-size: 300% 300%;
+            animation: gradientFlow 3s ease infinite;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.5);
+        }
+
+        .btn-special:hover {
+            box-shadow: 0 0 35px rgba(255, 221, 0, 0.8);
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="mainText">Oy my goyoyoyoy</h1>
+        
+        <div class="button-group">
+            <button class="btn-blue" onclick="changeTheme('#1e3a8a', '#93c5fd')">Ozean</button>
+            <button class="btn-purple" onclick="changeTheme('#4c1d95', '#f0abfc')">Neonlila</button>
+            <button class="btn-emerald" onclick="changeTheme('#064e3b', '#6ee7b7')">Smaragd</button>
+            <button class="btn-red" onclick="changeTheme('#7f1d1d', '#fca5a5')">Feuerrot</button>
+            <button class="btn-amber" onclick="changeTheme('#78350f', '#fde68a')">Sonnengelb</button>
+            <button class="btn-coral" onclick="changeTheme('#881337', '#fda4af')">Koralle</button>
+            <button class="btn-cyan" onclick="changeTheme('#164e63', '#67e8f9')">Türkis</button>
+            <button class="btn-dark" onclick="changeTheme('#0f172a', '#ffffff')">Zurücksetzen</button>
+            
+            <button class="btn-special" id="specialBtn" onclick="triggerSpecialEffect()">✨ SPECIAL BUTTON ✨</button>
+        </div>
+    </div>
+
+    <script>
+        const mainText = document.getElementById('mainText');
+        const specialBtn = document.getElementById('specialBtn');
+        const specialSound = new Audio('./oy-my-goyoyoyoy.mp3');
+        let isRunning = false;
+
+        // Normale Farb-Buttons (kein Ton)
+        function changeTheme(bgColor, textColor) {
+            if (isRunning) return;
+            document.body.style.backgroundColor = bgColor;
+            mainText.style.color = textColor;
+        }
+
+        // MP3-Ton nur für den Special Button
+        function playSpecialSound() {
+            specialSound.pause();
+            specialSound.currentTime = 0;
+            specialSound.volume = 1.0;
+            specialSound.play().catch(err => console.log("Audio konnte nicht abgespielt werden:", err));
+        }
+
+        // Special Button: MP3-Ton + 15-facher Farbwechsel-Effekt
+        function triggerSpecialEffect() {
+            if (isRunning) return;
+            isRunning = true;
+            specialBtn.disabled = true;
+            specialBtn.style.opacity = "0.7";
+
+            playSpecialSound();
+
+            let count = 0;
+            const totalFlashes = 15;
+
+            const interval = setInterval(() => {
+                count++;
+                
+                const bgHue = Math.floor(Math.random() * 360);
+                const textHue = (bgHue + 180) % 360;
+
+                document.body.style.backgroundColor = `hsl(${bgHue}, 85%, 45%)`;
+                mainText.style.color = `hsl(${textHue}, 100%, 75%)`;
+                mainText.style.transform = count % 2 === 0 ? "scale(1.12) rotate(-2deg)" : "scale(1.12) rotate(2deg)";
+
+                if (count >= totalFlashes) {
+                    clearInterval(interval);
+                    mainText.style.transform = "scale(1) rotate(0deg)";
+                    isRunning = false;
+                    specialBtn.disabled = false;
+                    specialBtn.style.opacity = "1";
+                }
+            }, 150);
+        }
+    </script>
+
+</body>
+</html>
